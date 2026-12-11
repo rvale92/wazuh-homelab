@@ -1,7 +1,5 @@
 # Wazuh Homelab SIEM
 
-**Review staging only.** Proposed destination: private `rvale92/wazuh-homelab`. No GitHub repository has been created, no commit or push has been made, and none of these files has been applied to a live host.
-
 A sanitized configuration/documentation package for the Lenovo M910q single-node **Wazuh v4.14.10** deployment, with WSL2/Docker, Windows portproxy persistence, Tailscale connectivity, Omada integration guidance, read-only Wazuh MCP guidance, and Agent Mission Control Phase 3 telemetry context.
 
 ## Architecture
