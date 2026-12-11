@@ -2,6 +2,15 @@
 
 A sanitized configuration/documentation package for the Lenovo M910q single-node **Wazuh v4.14.10** deployment, with WSL2/Docker, Windows portproxy persistence, Tailscale connectivity, Omada integration guidance, read-only Wazuh MCP guidance, and Agent Mission Control Phase 3 telemetry context.
 
+## What This Project Does (In Simple Terms)
+
+Think of this project as a **home security camera system, but for computers and network gear**.
+
+- **What it watches:** My home computers (Mac mini and Windows machines) and network equipment (TP-Link Omada router/switches) continuously send activity and security logs to a central server running **Wazuh** on a dedicated **Lenovo M910q** mini PC.
+- **How it works under the hood:** Because the Lenovo mini PC runs Windows, Wazuh runs inside a Linux environment (WSL2 + Docker) with a small Windows helper script (`refresh-portproxy.cmd`) that automatically reconnects network traffic after a reboot.
+- **How everything stays connected:** A private **Tailscale** mesh network lets my devices and cloud dashboard securely communicate with the home SIEM server from anywhere without exposing it to the public internet.
+- **Why it matters:** Instead of checking each computer or router manually when something breaks or looks suspicious, all security alerts, system health events, and login activity are collected, searchable, and monitored from one central dashboard.
+
 ## Architecture
 
 ```text
@@ -63,12 +72,8 @@ Wazuh MCP should use separate least-privilege Manager and Indexer identities. Cl
 
 **AMC Phase 3 polls Hermes/OpenClaw adapter health, not Wazuh alerts/API.** It provides telemetry, metrics and JSONL audit events. Its existing `deploy/wazuh` snippets are already in `rvale92/agent-mission-control`, but their end-to-end installation/ingestion was not established by the repository audit. This package neither pushes the VPS's pending Phase 6 commit nor changes AMC services.
 
-## Security and review status
+## Security and configuration notes
 
-- No literal password values, private-key/certificate contents, password hashes or backup files are intended in this package.
-- Ignore rules do not protect a secret that is already tracked; review the exact publication file set and scan again before any commit/push.
-- Keep any future `.env` mode 0600 and outside published archives.
-- The original deployment contains upstream-default password settings; this staged copy removes them but **does not rotate live credentials**.
-- Static scanning and Compose parsing do not prove runtime security or successful recovery. Review reports are supplied separately so they do not import live baselines or operational artifacts into the proposed repository.
-
-The next approval gate is review of the complete tree, scanner output, sanitized source-to-template diff and this README. Creating the private GitHub repository, committing, pushing and deployment are all still pending.
+- No literal password values, private-key/certificate contents, password hashes, or backup files are included in this repository.
+- Keep your local `.env` file at mode `0600` and outside version control.
+- Replace all upstream-default Wazuh credentials in your live `.env` and Wazuh MCP configuration before exposing services over your Tailscale tailnet.
